@@ -669,14 +669,16 @@
     }
 
     .project-card[data-project-name="Abjd"] .thumb,
-    .project-card[data-project-name="NEXORA"] .thumb {
+    .project-card[data-project-name="NEXORA"] .thumb,
+    .project-card[data-project-name="Almaram"] .thumb {
       padding: 0;
       border-radius: 28px 28px 0 0;
       clip-path: inset(0 round 28px 28px 0 0);
     }
 
     .project-card[data-project-name="Abjd"] .thumb img,
-    .project-card[data-project-name="NEXORA"] .thumb img {
+    .project-card[data-project-name="NEXORA"] .thumb img,
+    .project-card[data-project-name="Almaram"] .thumb img {
       width: 100%;
       height: 100%;
       object-fit: cover;
@@ -1499,6 +1501,7 @@
         glutincAppStore: "Available on App Store",
         orbitAppStore: "Available on App Store",
         projectCaseStudy: "Case Study",
+        projectWebsite: "Visit Website",
         otherTitle: "Other work.",
         otherCopy: "Selected supporting projects across mobile apps, web interfaces, backend work, and product concepts.",
         stackTitle: "Tech stack.",
@@ -1523,7 +1526,8 @@
         footerName: "SAJA ALHOMRANY",
         footerRole: "Software Engineer",
         projects: [
-          ["NEXORA", "An AI-powered team task tracker that shows who owns what, how far the team is from its goal, and suggests how to solve each task.", "/assets/images/nexora-showcase.png", "https://github.com/Saja12344/nexora"],
+          ["NEXORA", "An AI-powered team task tracker that shows who owns what, how far the team is from its goal, and suggests how to solve each task.", "/assets/images/nexora-showcase.png", "https://nexora-rose-two.vercel.app", "projectWebsite"],
+          ["Almaram", "A bilingual career platform that reads your resume, finds real jobs that fit your experience, scores each match, and writes a tailored resume for every application.", "/assets/images/almaram-showcase.png", "https://almaramjob.vercel.app", "projectWebsite"],
           ["VERGE", "A fashion UI/UX concept blending cultural identities through visual storytelling.", "/assets/images/verge-showcase.png", "https://www.behance.net/gallery/251839921/Verge"],
           ["Colora", "A creative self-reflection app combining drawing, emotional prompts, and journaling.", "/assets/images/colora-showcase.png", "https://www.behance.net/gallery/251839475/Colora"],
           ["Movie Center", "A SwiftUI movie app connected to real backend APIs, relational data, and stable loading states.", "/assets/images/movie-center-showcase.png"],
@@ -1582,6 +1586,7 @@
         glutincAppStore: "متوفر على App Store",
         orbitAppStore: "متوفر على App Store",
         projectCaseStudy: "دراسة الحالة",
+        projectWebsite: "زيارة الموقع",
         otherTitle: "أعمال أخرى.",
         otherCopy: "مشاريع داعمة مختارة عبر تطبيقات الجوال وواجهات الويب والباكند ومفاهيم المنتجات.",
         stackTitle: "التقنيات.",
@@ -1606,7 +1611,8 @@
         footerName: "سجى الحمراني",
         footerRole: "مهندسة برمجيات",
         projects: [
-          ["NEXORA", "متتبع مهام للفرق مدعوم بالذكاء الاصطناعي يوضح مين مسؤول عن إيش، وكم باقي على هدف الفريق، ويقترح طريقة حل كل مهمة.", "/assets/images/nexora-showcase.png", "https://github.com/Saja12344/nexora"],
+          ["NEXORA", "متتبع مهام للفرق مدعوم بالذكاء الاصطناعي يوضح مين مسؤول عن إيش، وكم باقي على هدف الفريق، ويقترح طريقة حل كل مهمة.", "/assets/images/nexora-showcase.png", "https://nexora-rose-two.vercel.app", "projectWebsite"],
+          ["Almaram", "منصة توظيف ثنائية اللغة تقرأ سيرتك الذاتية، وتبحث عن وظائف حقيقية تناسب خبرتك، وتقيّم مدى التطابق، وتجهز سيرة ذاتية مخصصة لكل تقديم.", "/assets/images/almaram-showcase.png", "https://almaramjob.vercel.app", "projectWebsite"],
           ["VERGE", "مفهوم UI/UX في الأزياء يمزج الهويات الثقافية عبر سرد بصري.", "/assets/images/verge-showcase.png", "https://www.behance.net/gallery/251839921/Verge"],
           ["Colora", "تطبيق للتأمل الذاتي يجمع الرسم، والمحفزات العاطفية، والتدوين.", "/assets/images/colora-showcase.png", "https://www.behance.net/gallery/251839475/Colora"],
           ["Movie Center", "تطبيق أفلام SwiftUI متصل بواجهات API حقيقية وبيانات علائقية وحالات تحميل مستقرة.", "/assets/images/movie-center-showcase.png"],
@@ -1669,7 +1675,7 @@
     }
 
     function renderCollections(t) {
-      projectGrid.innerHTML = t.projects.map(([name, description, image, url]) => `
+      projectGrid.innerHTML = t.projects.map(([name, description, image, url, linkLabel]) => `
         <article class="project-card" data-project-name="${name}" ${url ? `data-project-url="${url}"` : ""}>
           <div class="thumb">
             ${image ? `<img src="${image}" alt="${name} project preview">` : `<span class="section-title" style="font-size: clamp(40px, 7vw, 86px);">${name.slice(0, 2)}</span>`}
@@ -1677,7 +1683,7 @@
           <div class="card-body">
             <h3>${name}</h3>
             <p>${description}</p>
-            ${url ? `<a class="card-link" href="${url}" target="_blank" rel="noopener noreferrer">${t.projectCaseStudy}</a>` : ""}
+            ${url ? `<a class="card-link" href="${url}" target="_blank" rel="noopener noreferrer">${t[linkLabel] || t.projectCaseStudy}</a>` : ""}
           </div>
         </article>
       `).join("");
